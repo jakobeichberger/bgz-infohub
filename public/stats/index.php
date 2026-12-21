@@ -95,6 +95,7 @@ $downloadNames = [
     '/templates/wlan-zertifikat-anleitung.pdf' => 'WLAN-Zertifikat-Anleitung (PDF)',
     '/templates/bgz-vwa-word.docx' => 'VWA-Word-Vorlage',
     '/templates/faq-schuelerinnen-chip.pdf' => 'FAQ Schüler:innen-Chip (PDF)',
+    '/templates/followme-druckanleitung.pdf' => 'Druckanleitung FollowMe (PDF)',
     '/templates/webuntis-selbstregistrierung-eltern.pdf' => 'WebUntis-Selbstregistrierung Eltern (PDF)',
     '/templates/Information-zum-Notebook-2026.pdf' => 'Information zum Notebook 2026 (PDF)',
     '/templates/Elternbrief-eduabo-2026-27.pdf' => 'Elternbrief edu.Abo 2026/27 (PDF)',

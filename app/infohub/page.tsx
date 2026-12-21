@@ -137,6 +137,10 @@ export default function InfoHubPage() {
           Quickfixes für Beamer-, Computer-, Ton- und Präsentationsprobleme im
           Unterricht.
         </Card>
+        <Card href="/infohub/drucken" icon="🖨️" title="Drucken (FollowMe)">
+          Follow-Me-Drucker einrichten (Windows, Mac, iPad), per E-Mail
+          drucken und am Kopierer abholen.
+        </Card>
         <Card href="/infohub/iqes" icon="📊" title="IQES">
           Evaluations- &amp; Schulentwicklungsplattform: Anmeldung,
           Fragebogen-Vorlagen, Passwort (für Lehrkräfte).

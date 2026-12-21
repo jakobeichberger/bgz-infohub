@@ -463,6 +463,12 @@ export default function ServicesPage() {
       {/* ═══════════════ Drucken ═══════════════ */}
       <H2>Drucken &amp; Kopieren</H2>
 
+      <Callout type="info" title="Für Lehrkräfte">
+        Schritt-für-Schritt-Anleitung für den Follow-Me-Drucker (Windows, Mac,
+        iPad, E-Mail-Druck):{" "}
+        <Link href="/infohub/drucken">Drucken auf FollowMe</Link>
+      </Callout>
+
       <P>
         Das Drucksystem verwendet SafeQ von Y-Soft. Die Kosten werden über
         das edu.Card-Guthaben abgerechnet.

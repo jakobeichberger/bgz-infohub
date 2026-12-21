@@ -34,6 +34,7 @@ const allPages: PageEntry[] = [
   { href: "/infohub/vwa/praesentation/", label: "VWA Präsentation", desc: "Aufbau, Fragen, Tipps", labelEN: "Thesis Presentation", descEN: "Structure, questions, tips", icon: "🎤" },
   // Ausgeblendet: lizenzen (Gratis Software / Free Software)
   { href: "/infohub/lehrkraefte/", label: "Lehrkräfte: IT-Schnellhilfe", desc: "Beamer, Computer, Ton, Quickfixes", labelEN: "Teachers: IT Quick Help", descEN: "Projector, computer, audio, quick fixes", icon: "🧑‍🏫" },
+  { href: "/infohub/drucken/", label: "Drucken (FollowMe)", desc: "Drucker einrichten, E-Mail-Druck, Abholen", labelEN: "Printing (FollowMe)", descEN: "Printer setup, email printing, collecting", icon: "🖨️" },
   { href: "/infohub/iqes/", label: "IQES", desc: "Evaluation, Umfragen, Fragebögen (Lehrkräfte)", labelEN: "IQES", descEN: "Evaluation, surveys, questionnaires (teachers)", icon: "📊" },
   { href: "/infohub/hilfe/", label: "Hilfe & Kontakte", desc: "Support, FAQ, Links", labelEN: "Help & Contacts", descEN: "Support, FAQ, links", icon: "🆘" },
 ];

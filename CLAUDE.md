@@ -25,7 +25,7 @@ bgz-infohub/
 │   ├── layout.tsx              # Root Layout: Sidebar + main, Dark Mode Script im <head>
 │   ├── globals.css             # @import, @theme inline, CSS-Variablen :root/.dark
 │   ├── not-found.tsx           # Custom 404 mit Fuzzy-URL-Matching, bilingual
-│   ├── infohub/                # 22 Deutsche Seiten (inkl. 5 VWA-Unterseiten)
+│   ├── infohub/                # 23 Deutsche Seiten (inkl. 5 VWA-Unterseiten)
 │   │   ├── page.tsx            # Homepage mit Karten + Kontakttabelle + Schnelllinks
 │   │   ├── schulaccount/       # Login, Passwort, E-Mail-Einrichtung
 │   │   ├── services/           # WebUntis, edu.Flow, edu.Pay, edu.Card, Drucken, PoDS
@@ -42,9 +42,10 @@ bgz-infohub/
 │   │   ├── vwa/                # VWA/ABA: Ablauf, Aufbau, Zitieren, Word, Bewertung (Unterseiten: aufbau, schreiben, zitieren, vorlagen, praesentation)
 │   │   ├── lizenzen/           # Gratis Software (GitHub, JetBrains, Autodesk, Figma, etc.)
 │   │   ├── lehrkraefte/        # IT-Schnellhilfe fuer Lehrkraefte (Beamer, PC, Ton, Teams, Quickfixes, Fehlerticket-Anleitung)
+│   │   ├── drucken/            # FollowMe-Druck fuer Lehrkraefte: lokal (sas.bgzwn.at), Universal Print, printme@bgzwn.at, Abholen; PDF public/templates/followme-druckanleitung.pdf
 │   │   ├── iqes/               # IQES Evaluations-/Schulentwicklungsplattform (Lehrkraefte: Login, Vorlagen, Passwort)
 │   │   └── hilfe/              # FAQ, Kontakte, Support
-│   └── en/infohub/             # 22 Englische Seiten (gleiche Struktur)
+│   └── en/infohub/             # 23 Englische Seiten (gleiche Struktur, gleiche Slugs — auch drucken/, NICHT printing/)
 ├── components/
 │   ├── Sidebar.tsx             # Navigation, Logo, Sprachumschalter, Dark Mode Toggle, Suchfeld
 │   ├── Search.tsx              # Clientseitige Volltextsuche (lazy fetch search-index.json)
@@ -54,6 +55,8 @@ bgz-infohub/
 │       ├── Section.tsx         # H2, H3, P, UL, OL, Table, InlineCode
 │       ├── Callout.tsx         # Info/Success/Warning/Danger mit expliziten dark:-Klassen
 │       ├── StepList.tsx        # Nummerierte Steps mit vertikaler Verbindungslinie
+│       ├── CopyCode.tsx        # Code-Block mit Kopier-Schaltflaeche (Client, DE/EN-Label via Pfad)
+│       ├── Details.tsx         # Aufklappbarer Abschnitt (natives <details>, Prop title → im Suchindex)
 │       └── LinkCards.tsx       # Shared Link-Karten-Grid (intern/extern, dotClass)
 ├── public/
 │   ├── .htaccess               # Apache: HTTPS, 404, Security Headers, Caching, Compression
@@ -91,7 +94,7 @@ bgz-infohub/
 
 ### Volltextsuche (clientseitig, indiziert)
 - **Build-Zeit-Generator** `scripts/gen-search-index.mjs` parst jede `app/**/page.tsx` mit der **TypeScript-Compiler-API** (`import ts from "typescript"` — bereits devDependency, KEINE neue Abhaengigkeit) und extrahiert sichtbaren Text: `metadata.title`/`description`, `PageHeader`/`Step`/`Callout`/`Card`-`title`/`alt`/`label`-Attribute (Whitelist!), JSX-Textknoten und String-Literale aus Array-Literalen (`Table`-Zeilen, `LinkCards`-items). `className`/`href`/`src`/`icon` werden ignoriert → kein CSS-/URL-Rauschen.
-- Ausgabe nach **`public/search-index.json`** (Array von `{url, lang, title, desc, headings, text}`). NUR Inhaltsseiten (`/infohub*`, `/en/infohub*`); `/`, `/en`, 404 und `/lizenzen` ausgeschlossen. Aktuell 44 Eintraege (22 DE + 22 EN), ~260 KB (gzip via .htaccess).
+- Ausgabe nach **`public/search-index.json`** (Array von `{url, lang, title, desc, headings, text}`). NUR Inhaltsseiten (`/infohub*`, `/en/infohub*`); `/`, `/en`, 404 und `/lizenzen` ausgeschlossen. Aktuell 46 Eintraege (23 DE + 23 EN), ~260 KB (gzip via .htaccess).
 - Laeuft automatisch vor `dev`/`build` (in package.json-Scripts vorangestellt, wie gen-last-updated). Manuell: `npm run gen-search`.
 - **`public/search-index.json` ist gitignored** (generiert, bei jedem Build neu) — im Gegensatz zu `lib/last-updated.json` (committet).
 - **Komponente** `components/Search.tsx` (Client): sichtbares Suchfeld oben in der Sidebar (`<Search onNavigate={() => setOpen(false)} />`). **Lazy `fetch("/search-index.json")`** beim ersten Fokus (NICHT ins Bundle gebuendelt; same-origin → CSP `connect-src 'self'` ok). Sprachfilter via `isEN`. Gewichtetes Scoring: **title ×10 > desc ×5 > headings ×3 > text ×1** (desc = kuratierte Zusammenfassung, wichtigstes Signal nach dem Titel; war anfangs gar nicht durchsucht → Bug behoben). Substring-Matching (Eltern tippen Teilwoerter), Multi-Token AND-Bonus. Ergebnis-Dropdown mit hervorgehobenem Treffer-Snippet (`<mark bg-primary/20>`).
@@ -107,8 +110,9 @@ bgz-infohub/
 - Download-Namen im Dashboard: `$downloadNames` in `public/stats/index.php` (neue Dateien in `public/templates/` dort ergaenzen, sonst erscheint der Dateiname).
 
 ### Routing & i18n
-- `/infohub/*` — 22 Deutsche Seiten
-- `/en/infohub/*` — 22 Englische Seiten (1:1 Kopien mit uebersetztem Inhalt)
+- `/infohub/*` — 23 Deutsche Seiten
+- `/en/infohub/*` — 23 Englische Seiten (1:1 Kopien mit uebersetztem Inhalt)
+- **EN-Slugs = DE-Slugs** (z. B. `/en/infohub/drucken`, nicht `/printing`): Sprachumschalter und 404-Vorschlaege tauschen nur das `/en`-Praefix.
 - **Kein i18n-Framework** — rein URL-basiert, jede Seite ist eine eigene Datei
 - Sidebar erkennt Sprache: `pathname.startsWith("/en/") || pathname === "/en"`
 - Sprachumschalter-URL: `pathname.replace("/en/infohub", "/infohub")` bzw. `"/en" + pathname`
@@ -129,7 +133,7 @@ bgz-infohub/
 ```
 
 ### Sidebar (components/Sidebar.tsx)
-- 17 DE + 17 EN Navigationseintraege mit Emoji-Icons (+ 5 VWA-Unterpunkte)
+- 18 DE + 18 EN Navigationseintraege mit Emoji-Icons (+ 5 VWA-Unterpunkte)
 - Schullogo (40px Desktop, 24px Mobil) neben "BG Zehnergasse"
 - Mobile: Hamburger-Menue mit Overlay, fixed header oben
 - Desktop: Fixierte Sidebar links, sticky top-0
@@ -246,7 +250,7 @@ Tailwind 4 hat Probleme mit `text-[var(--text)]` — Next.js splittet JS-Chunks 
 - `trailingSlash: true` ist **PFLICHT** fuer Plesk/Apache, sonst 403 auf `/infohub/` (Next.js generiert `infohub.html` statt `infohub/index.html`)
 - `.htaccess` liegt in `public/` und wird nach `out/` kopiert
 - `next/image` im Static Export: Funktioniert, aber Bilder werden nicht optimiert. `width`/`height` Props trotzdem setzen fuer Layout Shift Prevention
-- `output: "export"` erzeugt 51 HTML-Seiten (22 DE + 22 EN + Root-Redirects `/`, `/en` + 404-Varianten + lizenzen DE/EN)
+- `output: "export"` erzeugt 53 HTML-Seiten (23 DE + 23 EN + Root-Redirects `/`, `/en` + 404-Varianten + lizenzen DE/EN)
 
 ### Dark Mode Implementation
 - **Kein Flash**: Script im `<head>` liest `localStorage` und setzt `.dark` Klasse BEVOR React hydratiert
@@ -335,7 +339,7 @@ Tailwind 4 hat Probleme mit `text-[var(--text)]` — Next.js splittet JS-Chunks 
 - Geraeteinitiative: Apple iPads via OeAD, Lieferant **ACP techWERK GmbH** (frueher ACP TechRent). Garantiefall: Geraet zuerst auf justedu.at/account/devices/ registrieren, dann Meldung ueber Serviceportal justedu.at (durch Erziehungsberechtigte). Garantie 2–4 J. ab Lieferung inkl. Zubehoer, Akku 1× Tausch bei ≤50 %; nicht gedeckt: Sturz, Fluessigkeit, Umwelt, Schulsoftware. Verlust: Ortung/Sperre/Loeschung nur auf schriftlichen Wunsch (§ 10 Z 4 IKT-Schulverordnung) via admin@bgzwn.at
 - MS-ACH Vertrag: Microsoft 365 A3 Education, laeuft bis mind. 31.05.2027, 25 Schueler pro Lehrkraft-Lizenz
 - Next-Exam Version: **2.1.3** (11. November 2026; Tag `2.1.3`, Dateinamen `2.1.3.0_20261110` — Tag und Dateiname koennen abweichen, URLs immer aus der API nehmen), GPLv3, von Mag. Thomas Michael Weissel. 2.x bringt: iPad-Version (Student, iOS Assessment Mode), Bildungsportal-Anbindung, Modi ActiveSheets + lokale VM, Formular-Modus mit Google/Microsoft Forms, macOS Assessment Mode, Windows-Kiosk (optional), Linux-Cage, SEB-Kompatibilitaet, signierte/notarisierte Builds. Downloads: 5 Student- + 5 Teacher-Assets je Release (EXE, MSI, DMG arm64/x64, AppImage; seit 2.1.3 ist nur die Student-EXE portabel); iPad-Student-App im App Store (apps.apple.com/at/app/next-exam-student/id6805802749). Groessen in MiB (size/1048576) angeben — Versionsdaten immer ueber api.github.com/repos/Bildungsportal/next-exam/releases pruefen
-- Drucksystem: SafeQ by Y-Soft, FollowMe Printing, E-Mail-Druck an printme@bgzwn.at
+- Drucksystem: SafeQ by Y-Soft, FollowMe Printing, E-Mail-Druck an printme@bgzwn.at (nur von @bgzwn.at-Absendern). Druckserver **sas.bgzwn.at** (Windows `\\sas.bgzwn.at`, Anmeldung `BGZWN\benutzername`; Mac/IPP `ipps://sas.bgzwn.at:8050/ipp/print`), lokal nur im WLAN **bgzwn Lehrer** oder am Kabel. Universal Print-Freigabe „FollowMe“. Port 8050 hat noch das Y-Soft-Zertifikat (Mac-Warnung; Tausch auf 443 offen). Seite `/infohub/drucken`.
 - **Fehlerticket-System (Lehrkraefte)**: Microsoft Teams → Team **„bgzwn.LehrerInnen"** → Kanal **„IT-Helpdesk"** → Reiter **„Fehlerticket"** (Microsoft Lists). Neu via „+ Neues Element hinzufuegen". Felder: Problem (kurz)*, Problembeschreibung*, Raum*, Geraetetyp* (Auswahl: Beamer/Projektor, Ton/Beschallung, Klassennotebook, iPad, Internet/Webseiten/Firewall, LAN/WLAN/Netzwerkverbindung, Schliesssystem, sonstiges), Prioritaet (Kritisch/Hoch/Mittel/Niedrig), Foto hochladen, Status (NEU→in Bearbeitung→Erledigt, von IT), Zugewiesen an (von IT), Datum (automatisch). Anleitung auf der lehrkraefte-Seite.
 - Kontakte:
   - admin@bgzwn.at — IT-Administration (allgemein)
@@ -351,7 +355,7 @@ Tailwind 4 hat Probleme mit `text-[var(--text)]` — Next.js splittet JS-Chunks 
 ### Homepage-Struktur (app/infohub/page.tsx)
 - PageHeader
 - Willkommenstext
-- **16 Themenkarten** (muessen mit Sidebar-Navigation uebereinstimmen!)
+- **17 Themenkarten** (muessen mit Sidebar-Navigation uebereinstimmen!)
 - H2 "Wichtige Kontakte" mit Kontakttabelle (9 Eintraege)
 - H2 "Schnelllinks" mit externen Links (WebUntis, edu.Suite, bildung.gv.at, etc.)
 
@@ -362,7 +366,7 @@ Tailwind 4 hat Probleme mit `text-[var(--text)]` — Next.js splittet JS-Chunks 
 
 ### Build & Deployment
 ```bash
-npm run build                          # Production build → out/ (51 HTML-Seiten)
+npm run build                          # Production build → out/ (53 HTML-Seiten)
 npm run dev                            # Dev server auf Port 3001 (nicht 3000!)
 rm -rf .next && npm run build          # Clean build bei CSS-Cache-Problemen
 ```

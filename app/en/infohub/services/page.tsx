@@ -380,6 +380,12 @@ export default function ServicesPageEN() {
       {/* ═══ Printing ═══ */}
       <H2>Printing &amp; Copying</H2>
 
+      <Callout type="info" title="For teachers">
+        Step-by-step guide for the Follow-Me printer (Windows, Mac, iPad,
+        email printing):{" "}
+        <Link href="/en/infohub/drucken">Printing with FollowMe</Link>
+      </Callout>
+
       <P>
         The printing system uses SafeQ by Y-Soft. Costs are charged to your
         edu.Card balance.

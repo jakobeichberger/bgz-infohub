@@ -574,6 +574,12 @@ export default function LehrkraeftePageEN() {
       {/* ═══════════════ Printing ═══════════════ */}
       <H2>Printing</H2>
 
+      <Callout type="info" title="Setting up the printer">
+        How to set up FollowMe on your own laptop, Mac or iPad and print by
+        email:{" "}
+        <Link href="/en/infohub/drucken">Guide: Printing with FollowMe</Link>
+      </Callout>
+
       <H3>Printer does not print</H3>
       <UL>
         <li>Is the correct printer selected? (not &quot;PDF&quot; or an old device)</li>

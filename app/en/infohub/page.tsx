@@ -135,6 +135,10 @@ export default function InfoHubPageEN() {
           Quick fixes for projector, computer, audio and presentation problems
           in the classroom.
         </Card>
+        <Card href="/en/infohub/drucken" icon="🖨️" title="Printing (FollowMe)">
+          Set up the Follow-Me printer (Windows, Mac, iPad), print by email
+          and collect at the copier.
+        </Card>
         <Card href="/en/infohub/iqes" icon="📊" title="IQES">
           Evaluation &amp; school development platform: login, questionnaire
           templates, password (for teachers).

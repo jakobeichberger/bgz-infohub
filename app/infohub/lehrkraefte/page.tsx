@@ -636,6 +636,12 @@ export default function LehrkraeftePage() {
       {/* ═══════════════ Drucken ═══════════════ */}
       <H2>Drucken</H2>
 
+      <Callout type="info" title="Drucker einrichten">
+        Wie Sie FollowMe auf dem eigenen Laptop, Mac oder iPad einrichten und
+        per E-Mail drucken:{" "}
+        <Link href="/infohub/drucken">Anleitung Drucken auf FollowMe</Link>
+      </Callout>
+
       <H3>Drucker druckt nicht</H3>
       <UL>
         <li>Ist der richtige Drucker ausgewählt? (nicht &quot;PDF&quot; oder ein altes Gerät)</li>
